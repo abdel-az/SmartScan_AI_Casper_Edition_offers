@@ -1,0 +1,76 @@
+{
+  "vulnerabilities": [
+    {
+      "id": 0,
+      "name": "access_control",
+      "severity": "High",
+      "description": "Missing or incorrect authorization checks on accounts or message senders allow unauthorized users to execute privileged instructions such as fund transfers, state updates, or account ownership changes.",
+      "recommendation": "Explicitly verify signer accounts, enforce ownership constraints, validate account authorities, and use framework-level access controls (e.g., Anchor constraints, ink! modifiers, CosmWasm authorization patterns).",
+      "confidence": "High"
+    },
+    {
+      "id": 1,
+      "name": "arithmetic",
+      "severity": "High",
+      "description": "Unchecked arithmetic operations can cause integer overflow or underflow, leading to incorrect balances, reward calculations, or state corruption.",
+      "recommendation": "Use Rust’s checked arithmetic methods (checked_add, checked_sub, checked_mul), saturating operations when appropriate, and avoid unchecked casts between integer types.",
+      "confidence": "High"
+    },
+    {
+      "id": 2,
+      "name": "bad_randomness",
+      "severity": "Medium",
+      "description": "Using predictable sources such as block timestamps, slot numbers, or block hashes for randomness allows attackers or validators to influence outcomes.",
+      "recommendation": "Use verifiable randomness sources (e.g., Solana VRF, off-chain oracles) or commit-reveal schemes designed for the target blockchain.",
+      "confidence": "Medium"
+    },
+    {
+      "id": 3,
+      "name": "denial_of_service",
+      "severity": "High",
+      "description": "Contracts can be forced into failure states due to unbounded iteration, excessive compute usage, account exhaustion, or reliance on failing external calls.",
+      "recommendation": "Avoid unbounded loops, enforce limits on vector or map sizes, validate external program calls, and design instructions to be resumable or split across transactions.",
+      "confidence": "Medium"
+    },
+    {
+      "id": 4,
+      "name": "front_running",
+      "severity": "Medium",
+      "description": "Attackers can observe pending transactions and reorder or insert their own to gain advantage in auctions, mints, or state updates.",
+      "recommendation": "Use commit-reveal patterns, time-locked actions, sequence numbers, or batch processing to reduce the impact of transaction reordering.",
+      "confidence": "Medium"
+    },
+    {
+      "id": 5,
+      "name": "reentrancy",
+      "severity": "Critical",
+      "description": "Improper state handling around cross-program or cross-contract calls allows attackers to re-invoke logic before state updates are finalized.",
+      "recommendation": "Update state before external calls, avoid multiple mutable borrows, use explicit state locks or reentrancy guards, and carefully design cross-program invocations (CPI).",
+      "confidence": "High"
+    },
+    {
+      "id": 6,
+      "name": "data_validation",
+      "severity": "Medium",
+      "description": "Malformed or unexpected input data, account layouts, or message payloads are not properly validated, leading to logic errors or state corruption.",
+      "recommendation": "Strictly validate account data lengths, discriminators, serialization formats, and enum variants. Reject unknown or malformed inputs early.",
+      "confidence": "High"
+    },
+    {
+      "id": 7,
+      "name": "time_manipulation",
+      "severity": "Low",
+      "description": "Validators can slightly manipulate timestamps or slot times, impacting logic dependent on precise timing such as vesting or expirations.",
+      "recommendation": "Avoid strict timestamp equality checks. Prefer slot-based logic, epochs, or allow acceptable timing tolerances.",
+      "confidence": "Medium"
+    },
+    {
+      "id": 8,
+      "name": "unchecked_external_calls",
+      "severity": "High",
+      "description": "Cross-program or cross-contract calls are executed without verifying return values, state changes, or expected side effects, leading to silent failures.",
+      "recommendation": "Always verify results of external calls, validate post-conditions, and handle errors explicitly rather than assuming success.",
+      "confidence": "High"
+    }
+  ]
+}

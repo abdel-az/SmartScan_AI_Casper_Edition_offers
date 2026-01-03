@@ -1,0 +1,52 @@
+/* Header.module.css - Proposed New Version */
+
+/* 1. Main Header Container */
+/* This is the most important part. We use Flexbox to space out the contents. */
+.header {
+    display: flex;
+    justify-content: space-between; /* Pushes logo and nav to opposite ends */
+    align-items: center; /* Vertically aligns them perfectly */
+    padding: 1rem 2rem; /* 16px top/bottom, 32px left/right */
+    background-color: #ffffff;
+    /* A subtle bottom border separates the header from the content below */
+    border-bottom: 1px solid #e2e8f0; 
+}
+
+/* 2. Logo Styling */
+.logoContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* 8px space between icon and text */
+    text-decoration: none; /* Removes the underline from the link */
+}
+
+.logoIcon {
+    font-size: 1.75rem; /* 28px */
+    color: #4A90E2; /* Use our primary brand color */
+}
+
+.logoText {
+    font-size: 1.25rem; /* 20px */
+    font-weight: 600; /* Semi-bold */
+    color: #1a202c; /* A strong, dark color for the text */
+}
+
+
+/* 3. Navigation Links Styling */
+.navigation {
+    display: flex;
+    gap: 2rem; /* 32px space between navigation links */
+}
+
+.navLink {
+    text-decoration: none;
+    color: #4a5568; /* A professional, muted gray for links */
+    font-weight: 500; /* Medium weight */
+    font-size: 0.9rem;
+    transition: color 0.2s ease-in-out;
+}
+
+/* A nice hover effect is crucial for a polished feel */
+.navLink:hover {
+    color: #4A90E2; /* Highlight with the primary brand color on hover */
+}

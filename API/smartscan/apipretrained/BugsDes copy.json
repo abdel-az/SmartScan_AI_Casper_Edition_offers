@@ -1,0 +1,76 @@
+{
+  "vulnerabilities": [
+    {
+      "id": 0,
+      "name": "access_control",
+      "severity": "High",
+      "description": "Functions or state variables are not properly restricted, allowing unauthorized users to perform sensitive actions such as changing ownership, minting tokens, or withdrawing funds.",
+      "recommendation": "Use modifiers like onlyOwner, implement role-based access control (RBAC), and validate msg.sender for privileged operations.",
+      "confidence": ""
+    },
+    {
+      "id": 1,
+      "name": "arithmetic",
+      "severity": "High",
+      "description": "Integer overflow or underflow due to unchecked arithmetic operations may lead to unintended value wrapping, allowing malicious manipulation of balances or counters.",
+      "recommendation": "Use Solidity ^0.8.0 which includes built-in overflow checks or integrate SafeMath for older versions.",
+      "confidence": ""
+    },
+    {
+      "id": 2,
+      "name": "bad_randomness",
+      "severity": "Medium",
+      "description": "Using block attributes such as block.timestamp or blockhash for randomness makes outcomes predictable and manipulable by miners or attackers.",
+      "recommendation": "Use Chainlink VRF or commit-reveal schemes for secure randomness.",
+      "confidence": ""
+    },
+    {
+      "id": 3,
+      "name": "denial_of_service",
+      "severity": "High",
+      "description": "A contract can be forced into a state where critical functions fail, gas is consumed excessively, or funds become locked due to untrusted external calls.",
+      "recommendation": "Avoid unbounded loops, don’t rely on external calls without fallback protection, and always use pull payment patterns.",
+      "confidence": ""
+    },
+    {
+      "id": 4,
+      "name": "front_running",
+      "severity": "Medium",
+      "description": "Attackers can monitor the mempool, detect profitable operations, and insert higher-gas transactions before the victim’s transaction is mined.",
+      "recommendation": "Use commit-reveal patterns, batch auctions, or integrate private transaction systems (Flashbots).",
+      "confidence": ""
+    },
+    {
+      "id": 5,
+      "name": "reentrancy",
+      "severity": "Critical",
+      "description": "The contract makes an external call before updating its internal state, allowing attackers to repeatedly call back into the contract and drain funds.",
+      "recommendation": "Apply Checks-Effects-Interactions pattern, use ReentrancyGuard, and avoid calling untrusted contracts before state updates.",
+      "confidence": ""
+    },
+    {
+      "id": 6,
+      "name": "short_addresses",
+      "severity": "Medium",
+      "description": "Malformed input with shorter-than-expected address fields can shift parameters in calldata, allowing misalignment and incorrect parsing.",
+      "recommendation": "Use Solidity ≥0.5.0 which enforces strict ABI decoding, or manually validate calldata length.",
+      "confidence": ""
+    },
+    {
+      "id": 7,
+      "name": "time_manipulation",
+      "severity": "Low",
+      "description": "Miners can manipulate block timestamps slightly, affecting logic such as auctions, vesting, or deadlines.",
+      "recommendation": "Avoid strict timestamp-based logic. Use block.number when possible or allow time tolerances.",
+      "confidence": ""
+    },
+    {
+      "id": 8,
+      "name": "unchecked_low_level_calls",
+      "severity": "High",
+      "description": "Using low-level calls (call, delegatecall, staticcall) without checking the returned success flag allows silent failures and unexpected behaviors.",
+      "recommendation": "Always validate low-level call return values or use high-level functions like transfer, send, or safe wrappers.",
+      "confidence": ""
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    background-color: #1a202c;
+    color: #e2e8f0;
+}
+
+
+.app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.main-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    flex: 1;
+    padding: 2rem;
+    gap: 2rem;
+    min-height: 0;
+}
+
+
+.main-content > * {
+    background-color: #2d3748;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #4a5568;
+    box-shadow: none;
+
+
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2rem 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #2f3a4f;
+    border-radius: 8px;
+    background: #0f172a;
+}
+
+.status-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #4b5563;
+    box-shadow: 0 0 0 6px rgba(127, 156, 245, 0.0);
+    transition: all 0.2s ease;
+}
+
+.status-dot.status-idle {
+    background: #4b5563;
+}
+
+.status-dot.status-scanning {
+    background: #fbbf24;
+    box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.18);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.status-dot.status-done {
+    background: #34d399;
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.18);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.status-title {
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.status-subtitle {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.status-pill {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid #2f3a4f;
+    background: #111827;
+    color: #cbd5e1;
+}
+
+.status-pill.status-idle { color: #cbd5e1; }
+.status-pill.status-scanning { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); }
+.status-pill.status-done { color: #34d399; border-color: rgba(52, 211, 153, 0.4); }
+
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1rem;
+    }
+}
